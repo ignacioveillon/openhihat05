@@ -124,17 +124,18 @@
       if (noiseLoop) noiseLoop.dispose();
       noise.start();
     
-      // Hi-hat on upbeat only (second 8th note of each beat)
+      // Hi-hat on upbeats only (second 8th note of each beat)
       noiseLoop = new Tone.Loop((time) => {
         metallicFM.triggerAttackRelease(currentNote, "16n", time);
         noiseEnv.triggerAttackRelease(noiseEnv.decay, time);
-      }, "8n");  // loop every 8th note
+      }, "4n"); // loop every quarter note
     
-      // Offset by 0.5 beat to hit the upbeat
-      noiseLoop.start("0:0:1"); // the "0:0:1" notation is the second 16th of the first measure
+      // Offset by half a beat to hit the upbeat
+      noiseLoop.start("0:0:2"); // "0:0:2" = second 8th note in Tone.js notation
     
       if (Tone.Transport.state !== "started") Tone.Transport.start();
     });
+
 
     // ---------- Stop Both Layers ----------
     document.getElementById("stopAll").addEventListener("click", () => {
